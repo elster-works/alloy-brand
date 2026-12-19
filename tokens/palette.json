@@ -1,0 +1,15 @@
+{
+  "backdrop": "#0b0a0f",
+  "dark": {
+    "accent": "#b4a1fc",
+    "accentOklch": "oklch(0.76 0.13 293)",
+    "surface": "#0b0a0f",
+    "text": "#fafafa"
+  },
+  "light": {
+    "accent": "#654abb",
+    "accentOklch": "oklch(0.5 0.17 290)",
+    "surface": "#fcfcfd",
+    "text": "#303030"
+  }
+}

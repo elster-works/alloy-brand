@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "files": {
+    "artwork/overview.svg": {
+      "bytes": 6706,
+      "sha256": "9a2460ef7539d84d24cc89e76395210a3ce01c8420c05e4bd8d17f96193542d4"
+    },
+    "artwork/wordmark-on-dark.png": {
+      "bytes": 33459,
+      "sha256": "966ab9eccc1a508cd49e92ba8d30b71a1eb4f8a4dcc5a4d13fb33c9984abe2e9"
+    },
+    "artwork/wordmark-on-dark.svg": {
+      "bytes": 2267,
+      "sha256": "b63b07efe08cf4ad2744454b0c0a97b1dda3883a15d9747cd158db8554fc2355"
+    },
+    "artwork/wordmark-on-light.png": {
+      "bytes": 31757,
+      "sha256": "833844c034ae64efbaf3b70494a36b1f490b613f67b5f685b026c01a75c0d3ad"
+    },
+    "artwork/wordmark-on-light.svg": {
+      "bytes": 2267,
+      "sha256": "c5978cb384619dbf0e0032a27612a7add983f3ca5d759fc126c55845ed903ee1"
+    },
+    "artwork/wordmark.svg": {
+      "bytes": 2454,
+      "sha256": "4363e4a0c3b8d22d91ea29a5a08485529d1033475911ddc84904686d98c24a85"
+    },
+    "icons/app-icon-128.png": {
+      "bytes": 3761,
+      "sha256": "9aabe9519c25080651327d3598fdae7e989f01b1ed7e6db2de36723870ed5ade"
+    },
+    "icons/app-icon-16.png": {
+      "bytes": 577,
+      "sha256": "90451f0bb7585d1d5a45f11ca2402619427f95f8bf654a833e3419d7c572efe8"
+    },
+    "icons/app-icon-24.png": {
+      "bytes": 807,
+      "sha256": "fca3e45aab837da019bc98a1097b1777c5c67df15ce6cac8ee26a085a234e1ac"
+    },
+    "icons/app-icon-256.png": {
+      "bytes": 7191,
+      "sha256": "2d7b4a0266989e15d8ae67adc604e7217eb7eeb94ecfcbae0fa587fdfcc9ef62"
+    },
+    "icons/app-icon-32.png": {
+      "bytes": 1104,
+      "sha256": "005b94b395dc108d484722dc50257f779678d8861825593c3e3e92c8cdb64650"
+    },
+    "icons/app-icon-48.png": {
+      "bytes": 1563,
+      "sha256": "5f8b1907a8c54bcefd93b83df397adab7ef1e1b5836c364c6ba34493ff62554b"
+    },
+    "icons/app-icon-512.png": {
+      "bytes": 14352,
+      "sha256": "16ca72903e021bcad83c6ae84a21d87fedcc97db84af0b12b1d34d83c2f168f1"
+    },
+    "icons/app-icon-64.png": {
+      "bytes": 2019,
+      "sha256": "1ecb2b395648cbd690ea708e219340d4809c6c001100615373d122e7d48c061b"
+    },
+    "icons/app-icon.ico": {
+      "bytes": 109341,
+      "sha256": "636072092c9f9372493d01e53fd86edf5c95765f08acb35444f2669cacf9c3c7"
+    },
+    "icons/app-icon.svg": {
+      "bytes": 449,
+      "sha256": "bdc0bbbd3730898dca645efcc9fbcd93ecd4f62b1ab8fff1ccf5bfd2d3c619e3"
+    },
+    "icons/apple-touch-icon.png": {
+      "bytes": 3886,
+      "sha256": "87d76732db6d25cc9da569c463be89d9685b72f6767c4af7f8f8b4347f5efa3d"
+    },
+    "icons/mark-on-dark.svg": {
+      "bytes": 300,
+      "sha256": "aca258f24b5ff1934ab47f0b486b15c6287fa592aa9d6589c00ce129cf01684b"
+    },
+    "icons/mark-on-light.svg": {
+      "bytes": 300,
+      "sha256": "3d3f923b8c2677b436f6c459c18bbb2f6636cc3b7085767ce581b0ad60a71be1"
+    },
+    "icons/mark.svg": {
+      "bytes": 305,
+      "sha256": "25df58bfe42ad3ad141152f13bc06dad4448bc221cfbf48dbb5261a9fbdd394f"
+    },
+    "tokens/mark.json": {
+      "bytes": 248,
+      "sha256": "13d6a3ede24399f66ef5ae1b8bdcb9188b6dc02a801bba077c3efc6e507d12f6"
+    },
+    "tokens/palette.json": {
+      "bytes": 294,
+      "sha256": "773a12dd01619a1baeb0ea7f1342c55dc00cf892a84ebbebeb50d45e388ef3a8"
+    },
+    "tokens/wordmark.json": {
+      "bytes": 1923,
+      "sha256": "5a0a1672a89fce2e591f79bf54214a5fa676961cc5a40087b08bb19c1733cbae"
+    }
+  }
+}

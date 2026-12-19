@@ -1,0 +1,33 @@
+name: Verify Alloy brand assets
+description: Verify that local brand files match the pinned elster-works/alloy-brand revision.
+
+inputs:
+  config:
+    description: Path to the consumer's brand.json manifest.
+    required: false
+    default: brand.json
+  offline:
+    description: Verify local files against brand.json hashes only without fetching the brand repo.
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Verify brand assets
+      shell: bash
+      env:
+        BRAND_CONFIG: ${{ inputs.config }}
+        BRAND_OFFLINE: ${{ inputs.offline }}
+        BRAND_ACTION_PATH: ${{ github.action_path }}
+        BRAND_ACTION_REF: ${{ github.action_ref }}
+      run: |
+        set -euo pipefail
+        py="$(command -v python3 || command -v python)"
+        args=(--config "$BRAND_CONFIG" --check)
+        if [[ "$BRAND_OFFLINE" == "true" ]]; then
+          args+=(--offline)
+        else
+          args+=(--action-dir "$BRAND_ACTION_PATH" --action-ref "$BRAND_ACTION_REF")
+        fi
+        "$py" "$BRAND_ACTION_PATH/scripts/sync.py" "${args[@]}"
