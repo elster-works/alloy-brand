@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import re
 import struct
 import tarfile
 import tempfile
@@ -184,8 +185,10 @@ class SyncTests(unittest.TestCase):
 
     def test_mark_svg_rune_compatible(self) -> None:
         mark_svg = (ROOT / "icons" / "mark.svg").read_text(encoding="utf-8")
-        self.assertIn('stroke="currentColor"', mark_svg)
-        for forbidden in ('fill="#', 'stroke="#', 'stop-color="#', "<style", "class=", "var("):
+        red = json.loads((ROOT / "tokens" / "palette.json").read_text(encoding="utf-8"))["dark"]["red"]
+        # The ink follows the text color; the sun's red is the only fixed color.
+        self.assertEqual(re.findall(r'(?:fill|stroke)="([^"]*)"', mark_svg), ["currentColor", red])
+        for forbidden in ("stop-color", "<style", "var("):
             self.assertNotIn(forbidden, mark_svg)
 
 

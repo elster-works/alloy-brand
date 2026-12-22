@@ -1,4 +1,4 @@
-name: Verify Alloy brand assets
+name: Verify Funkbild brand assets
 description: Verify that local brand files match the pinned elster-works/alloy-brand revision.
 
 inputs:

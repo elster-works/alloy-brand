@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate reusable Alloy icons, artwork, and manifest.json from tokens/."""
+"""Generate reusable Funkbild icons, artwork, and manifest.json from tokens/."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 APP_ICON_SIZES = (16, 24, 32, 48, 64, 128, 256, 512)
 ICO_SIZES = (16, 24, 32, 48, 64, 128, 256)
 APPLE_TOUCH_SIZE = 180
+SMALL_ICON_MAX = 48
 
 
 def load_json(path: Path) -> dict:
@@ -29,7 +30,7 @@ def sha256_bytes(data: bytes) -> str:
 
 
 def render_svg_png(resvg_bin: str, svg_text: str, width: int, height: int | None = None) -> bytes:
-    with tempfile.TemporaryDirectory(prefix="alloy-brand-render-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="funkbild-brand-render-") as tmp:
         tmp_path = Path(tmp)
         svg_file = tmp_path / "input.svg"
         png_file = tmp_path / "output.png"
@@ -202,127 +203,122 @@ def build_ico(frames: list[tuple[int, bytes]]) -> bytes:
     return header + bytes(entries) + bytes(body)
 
 
-def mark_paths_xml(mark: dict, indent: str = "  ") -> str:
-    return "\n".join(f'{indent}<path d="{d}"/>' for d in mark["paths"])
+def mark_xml(shape: dict, ink: str, sun: str, indent: str = "  ") -> str:
+    return f'{indent}<path {ink} d="{shape["ink"]}"/>\n{indent}<path {sun} d="{shape["sun"]}"/>'
 
 
-def build_mark_svg(mark: dict, stroke: str) -> str:
+def fill(color: str) -> str:
+    return f'fill="{color}"'
+
+
+def build_mark_svg(mark: dict, shape: str, ink: str, sun: str) -> str:
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{mark["viewBox"]}" '
-        f'fill="none" stroke="{stroke}" stroke-width="{mark["strokeWidth"]}" '
-        f'stroke-linecap="{mark["strokeLinecap"]}" stroke-linejoin="{mark["strokeLinejoin"]}">\n'
-        f"{mark_paths_xml(mark)}\n"
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{mark["viewBox"]}">\n'
+        f"{mark_xml(mark[shape], fill(ink), 'class=\"sun\" ' + fill(sun))}\n"
         f"</svg>\n"
     )
 
 
-def build_app_icon_svg(mark: dict, palette: dict, rounded: bool = True) -> str:
-    rx_attr = ' rx="112"' if rounded else ""
+def build_app_icon_svg(mark: dict, palette: dict, shape: str, radius: int) -> str:
+    """Night mark on a tile. The simpler small mark also fills more of it."""
+    scale, middle = (6.8, 32.5) if shape == "small" else (5.6, 33.5)
+    rx_attr = f' rx="{radius}"' if radius else ""
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">\n'
         f'  <rect width="512" height="512"{rx_attr} fill="{palette["backdrop"]}"/>\n'
-        f'  <g transform="translate(256 256) scale(1.75) translate(-126 -128)" '
-        f'fill="none" stroke="{palette["dark"]["accent"]}" stroke-width="{mark["strokeWidth"]}" '
-        f'stroke-linecap="{mark["strokeLinecap"]}" stroke-linejoin="{mark["strokeLinejoin"]}">\n'
-        f"{mark_paths_xml(mark, indent='    ')}\n"
+        f'  <g transform="translate(256 256) scale({scale}) translate(-32 -{middle})">\n'
+        f"{mark_xml(mark[shape], fill(palette['dark']['text']), fill(palette['dark']['red']), '    ')}\n"
         "  </g>\n"
         "</svg>\n"
     )
 
 
+# The lockup: a 64-unit mark, then the word on the baseline below its horizon.
+WORD_X = 78
+WORD_BASELINE = 50.5
+WORD_SCALE = 0.052
+LOCKUP_HEIGHT = 64
+
+
+def lockup_width(wordmark: dict) -> int:
+    return round(WORD_X + wordmark["widthEm"] * 1000 * WORD_SCALE + 5)
+
+
+def lockup_xml(mark: dict, wordmark: dict, ink: str, sun: str, indent: str = "  ") -> str:
+    left = float(wordmark["viewBox"].split()[0])
+    return (
+        f"{mark_xml(mark['regular'], ink, sun, indent)}\n"
+        f'{indent}<path {ink} transform="translate({WORD_X - left * WORD_SCALE:.2f} {WORD_BASELINE}) '
+        f'scale({WORD_SCALE})" d="{wordmark["path"]}"/>'
+    )
+
+
 def build_wordmark_svg(mark: dict, wordmark: dict, palette: dict, mode: str) -> str:
-    """Build horizontal mark + Mona Sans wordmark lockup (adaptive, dark, or light)."""
-    paths = mark_paths_xml(mark, indent="    ")
+    """Build the horizontal mark + Elster Orbit lockup (adaptive, dark, or light)."""
     if mode == "adaptive":
         style = (
             "  <style>\n"
-            f'    .word {{ fill: {palette["light"]["text"]}; }}\n'
-            f'    .mark {{ stroke: {palette["light"]["accent"]}; }}\n'
+            f'    .ink {{ fill: {palette["light"]["text"]}; }}\n'
+            f'    .sun {{ fill: {palette["light"]["red"]}; }}\n'
             "    @media (prefers-color-scheme: dark) {\n"
-            f'      .word {{ fill: {palette["dark"]["text"]}; }}\n'
-            f'      .mark {{ stroke: {palette["dark"]["accent"]}; }}\n'
+            f'      .ink {{ fill: {palette["dark"]["text"]}; }}\n'
+            f'      .sun {{ fill: {palette["dark"]["red"]}; }}\n'
             "    }\n"
             "  </style>\n"
         )
-        mark_attr = 'class="mark"'
-        word_attr = 'class="word"'
-    elif mode == "dark":
+        ink, sun = 'class="ink"', 'class="sun"'
+    elif mode in ("dark", "light"):
         style = ""
-        mark_attr = f'stroke="{palette["dark"]["accent"]}"'
-        word_attr = f'fill="{palette["dark"]["text"]}"'
-    elif mode == "light":
-        style = ""
-        mark_attr = f'stroke="{palette["light"]["accent"]}"'
-        word_attr = f'fill="{palette["light"]["text"]}"'
+        ink, sun = fill(palette[mode]["text"]), fill(palette[mode]["red"])
     else:
         raise ValueError(f"Unknown wordmark mode: {mode}")
 
+    width = lockup_width(wordmark)
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="212" height="72" viewBox="0 0 212 72" '
-        'role="img" aria-label="Alloy">\n'
-        f"{style}"
-        f'  <svg {mark_attr} x="0" y="0" width="72" height="72" viewBox="{mark["viewBox"]}" '
-        f'fill="none" stroke-width="{mark["strokeWidth"]}" '
-        f'stroke-linecap="{mark["strokeLinecap"]}" stroke-linejoin="{mark["strokeLinejoin"]}">\n'
-        f"{paths}\n"
-        "  </svg>\n"
-        f'  <g {word_attr} transform="translate(76 50) scale(0.05184)">\n'
-        f'    <path d="{wordmark["path"]}"/>\n'
-        "  </g>\n"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{LOCKUP_HEIGHT}" '
+        f'viewBox="0 0 {width} {LOCKUP_HEIGHT}" role="img" aria-label="Funkbild">\n'
+        f"{style}{lockup_xml(mark, wordmark, ink, sun)}\n"
         "</svg>\n"
     )
 
 
 def build_overview_svg(mark: dict, wordmark: dict, palette: dict) -> str:
     """Build a dark/light brand overview banner for README.md."""
-    paths = mark_paths_xml(mark, indent="        ")
+    dark, light = palette["dark"], palette["light"]
     swatches = [
-        ("BACKDROP", palette["backdrop"], palette["dark"]["text"]),
-        ("DARK ACCENT", palette["dark"]["accent"], palette["backdrop"]),
-        ("LIGHT ACCENT", palette["light"]["accent"], palette["dark"]["text"]),
-        ("DARK TEXT", palette["dark"]["text"], palette["backdrop"]),
-        ("LIGHT TEXT", palette["light"]["text"], palette["dark"]["text"]),
+        ("NIGHT", dark["surface"], dark["text"]),
+        ("NIGHT TEXT", dark["text"], dark["surface"]),
+        ("NIGHT RED", dark["red"], dark["surface"]),
+        ("DAY", light["surface"], light["text"]),
+        ("DAY TEXT", light["text"], light["surface"]),
+        ("DAY RED", light["red"], light["surface"]),
     ]
-    swatch_w = 240
+    swatch_w = 1200 // len(swatches)
+    mono = "ui-monospace, SFMono-Regular, Menlo, monospace"
     swatch_xml = []
     for idx, (label, hex_color, ink) in enumerate(swatches):
         x = idx * swatch_w
         swatch_xml.append(
             f'  <rect x="{x}" y="320" width="{swatch_w}" height="100" fill="{hex_color}"/>\n'
-            f'  <text x="{x + 20}" y="362" fill="{ink}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" '
+            f'  <text x="{x + 20}" y="362" fill="{ink}" font-family="{mono}" '
             f'font-size="13" font-weight="600" letter-spacing="0.06em">{label}</text>\n'
-            f'  <text x="{x + 20}" y="388" fill="{ink}" opacity="0.82" '
-            f'font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">{hex_color.upper()}</text>'
+            f'  <text x="{x + 20}" y="388" fill="{ink}" '
+            f'font-family="{mono}" font-size="14">{hex_color.upper()}</text>'
         )
 
+    scale = 1.7
+    top = round(160 - LOCKUP_HEIGHT * scale / 2)
+    left = round(300 - lockup_width(wordmark) * scale / 2)
+    halves = "".join(
+        f'  <rect x="{x}" width="600" height="320" fill="{colors["surface"]}"/>\n'
+        f'  <g transform="translate({x + left} {top}) scale({scale})">\n'
+        f"{lockup_xml(mark, wordmark, fill(colors['text']), fill(colors['red']), '    ')}\n"
+        "  </g>\n"
+        for x, colors in ((0, dark), (600, light))
+    )
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" '
-        'role="img" aria-label="Alloy brand overview">\n'
-        f'  <rect width="600" height="320" fill="{palette["dark"]["surface"]}"/>\n'
-        f'  <rect x="600" width="600" height="320" fill="{palette["light"]["surface"]}"/>\n'
-        '  <line x1="600" y1="320" x2="1200" y2="320" stroke="#0b0a0f" stroke-opacity="0.08" stroke-width="1"/>\n'
-        '  <g transform="translate(88 92) scale(2)">\n'
-        f'    <svg x="0" y="0" width="72" height="72" viewBox="{mark["viewBox"]}" '
-        f'fill="none" stroke="{palette["dark"]["accent"]}" stroke-width="{mark["strokeWidth"]}" '
-        f'stroke-linecap="{mark["strokeLinecap"]}" stroke-linejoin="{mark["strokeLinejoin"]}">\n'
-        f"{paths}\n"
-        "    </svg>\n"
-        f'    <g fill="{palette["dark"]["text"]}" transform="translate(76 50) scale(0.05184)">\n'
-        f'      <path d="{wordmark["path"]}"/>\n'
-        "    </g>\n"
-        "  </g>\n"
-        '  <g transform="translate(688 92) scale(2)">\n'
-        f'    <svg x="0" y="0" width="72" height="72" viewBox="{mark["viewBox"]}" '
-        f'fill="none" stroke="{palette["light"]["accent"]}" stroke-width="{mark["strokeWidth"]}" '
-        f'stroke-linecap="{mark["strokeLinecap"]}" stroke-linejoin="{mark["strokeLinejoin"]}">\n'
-        f"{paths}\n"
-        "    </svg>\n"
-        f'    <g fill="{palette["light"]["text"]}" transform="translate(76 50) scale(0.05184)">\n'
-        f'      <path d="{wordmark["path"]}"/>\n'
-        "    </g>\n"
-        "  </g>\n"
-        + "\n".join(swatch_xml)
-        + "\n</svg>\n"
+        'role="img" aria-label="Funkbild brand overview">\n' + halves + "\n".join(swatch_xml) + "\n</svg>\n"
     )
 
 
@@ -333,18 +329,25 @@ def generate_all(root: Path, resvg_bin: str) -> dict[str, bytes]:
 
     outputs: dict[str, bytes] = {}
 
-    # Marks
-    outputs["icons/mark.svg"] = build_mark_svg(mark, "currentColor").encode("utf-8")
-    outputs["icons/mark-on-dark.svg"] = build_mark_svg(mark, palette["dark"]["accent"]).encode("utf-8")
-    outputs["icons/mark-on-light.svg"] = build_mark_svg(mark, palette["light"]["accent"]).encode("utf-8")
+    # Marks. The small one is drawn for 24 px and below.
+    for shape, name in (("regular", "mark"), ("small", "mark-small")):
+        red = palette["dark"]["red"]
+        outputs[f"icons/{name}.svg"] = build_mark_svg(mark, shape, "currentColor", red).encode("utf-8")
+        for mode in ("dark", "light"):
+            colors = palette[mode]
+            svg = build_mark_svg(mark, shape, colors["text"], colors["red"])
+            outputs[f"icons/{name}-on-{mode}.svg"] = svg.encode("utf-8")
 
-    # App icon SVG + multi-resolution PNGs
-    app_icon_svg = build_app_icon_svg(mark, palette, rounded=True)
+    # App icon SVG + multi-resolution PNGs. Small sizes use the favicon's mark.
+    app_icon_svg = build_app_icon_svg(mark, palette, "regular", radius=112)
+    favicon_svg = build_app_icon_svg(mark, palette, "small", radius=96)
     outputs["icons/app-icon.svg"] = app_icon_svg.encode("utf-8")
+    outputs["icons/favicon.svg"] = favicon_svg.encode("utf-8")
 
     png_by_size: dict[int, bytes] = {}
     for size in APP_ICON_SIZES:
-        png = render_svg_png(resvg_bin, app_icon_svg, size, size)
+        source = favicon_svg if size <= SMALL_ICON_MAX else app_icon_svg
+        png = render_svg_png(resvg_bin, source, size, size)
         png_by_size[size] = png
         outputs[f"icons/app-icon-{size}.png"] = png
 
@@ -352,7 +355,7 @@ def generate_all(root: Path, resvg_bin: str) -> dict[str, bytes]:
     outputs["icons/app-icon.ico"] = build_ico([(s, png_by_size[s]) for s in ICO_SIZES])
 
     # Apple touch icon (full-bleed square, no transparent corners)
-    touch_svg = build_app_icon_svg(mark, palette, rounded=False)
+    touch_svg = build_app_icon_svg(mark, palette, "regular", radius=0)
     outputs["icons/apple-touch-icon.png"] = render_svg_png(
         resvg_bin, touch_svg, APPLE_TOUCH_SIZE, APPLE_TOUCH_SIZE
     )
@@ -364,8 +367,9 @@ def generate_all(root: Path, resvg_bin: str) -> dict[str, bytes]:
     outputs["artwork/wordmark.svg"] = wordmark_adaptive.encode("utf-8")
     outputs["artwork/wordmark-on-dark.svg"] = wordmark_dark.encode("utf-8")
     outputs["artwork/wordmark-on-light.svg"] = wordmark_light.encode("utf-8")
-    outputs["artwork/wordmark-on-dark.png"] = render_svg_png(resvg_bin, wordmark_dark, 1696, 576)
-    outputs["artwork/wordmark-on-light.png"] = render_svg_png(resvg_bin, wordmark_light, 1696, 576)
+    png_width = lockup_width(wordmark) * 576 // LOCKUP_HEIGHT
+    outputs["artwork/wordmark-on-dark.png"] = render_svg_png(resvg_bin, wordmark_dark, png_width, 576)
+    outputs["artwork/wordmark-on-light.png"] = render_svg_png(resvg_bin, wordmark_light, png_width, 576)
     outputs["artwork/overview.svg"] = build_overview_svg(mark, wordmark, palette).encode("utf-8")
 
     # Manifest covers tokens/ plus all generated icons/ and artwork/
@@ -427,7 +431,7 @@ def write_generated(root: Path, outputs: dict[str, bytes]) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build or verify Alloy brand assets.")
+    parser = argparse.ArgumentParser(description="Build or verify Funkbild brand assets.")
     parser.add_argument(
         "--check",
         action="store_true",

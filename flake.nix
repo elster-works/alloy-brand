@@ -1,5 +1,5 @@
 {
-  description = "Shared Alloy brand artwork, reusable icons, and local-sync tooling";
+  description = "Shared Funkbild brand artwork, reusable icons, and local-sync tooling";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
