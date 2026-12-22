@@ -12,12 +12,12 @@ All generated icons and artwork are checked in and indexed by SHA-256 in [`manif
 
 | File | Description |
 | --- | --- |
-| [`icons/mark.svg`](icons/mark.svg) | Mark with `currentColor` ink and a red sun (`class="sun"`, for pages that set their own red). |
+| [`icons/mark.svg`](icons/mark.svg) | Signal layers three frames. The rear frame is grey, the middle uses `currentColor`, and the front uses red (`class="signal"`). |
 | [`icons/mark-on-dark.svg`](icons/mark-on-dark.svg) · [`light`](icons/mark-on-light.svg) | Mark in the fixed night and day colors. |
-| [`icons/mark-small.svg`](icons/mark-small.svg) · [`dark`](icons/mark-small-on-dark.svg) · [`light`](icons/mark-small-on-light.svg) | Simpler drawing for 24 px and below, where the full reflection blurs. |
+| [`icons/mark-small.svg`](icons/mark-small.svg) · [`dark`](icons/mark-small-on-dark.svg) · [`light`](icons/mark-small-on-light.svg) | Aliases for the same drawing at small sizes. |
 | [`icons/app-icon.svg`](icons/app-icon.svg) | 512x512 rounded night tile (`#101115`, `rx="112"`) with the mark. |
-| [`icons/favicon.svg`](icons/favicon.svg) | The same tile with the small mark, for browser tabs. |
-| [`icons/app-icon-512.png`](icons/app-icon-512.png) | 512x512 32-bit RGBA PNG (app icon, Linux hicolor, `/favicon.ico`, T3 Code project icon). Also generated at `256`, `128`, `64`, `48`, `32`, `24`, and `16` px; `48` and below use the small mark. |
+| [`icons/favicon.svg`](icons/favicon.svg) | The same tile with a larger mark, for browser tabs. |
+| [`icons/app-icon-512.png`](icons/app-icon-512.png) | 512x512 32-bit RGBA PNG (app icon, Linux hicolor, `/favicon.ico`, T3 Code project icon). Also generated at `256`, `128`, `64`, `48`, `32`, `24`, and `16` px; `48` and below use a larger mark. |
 | [`icons/app-icon.ico`](icons/app-icon.ico) | Multi-resolution Windows ICO (`16` through `128` uncompressed 32-bit BGRA DIB, `256` 32-bit RGBA PNG). |
 | [`icons/apple-touch-icon.png`](icons/apple-touch-icon.png) | 180x180 full-bleed square night tile for iOS home screens. |
 
@@ -29,7 +29,7 @@ All generated icons and artwork are checked in and indexed by SHA-256 in [`manif
 | [`artwork/wordmark-on-dark.svg`](artwork/wordmark-on-dark.svg) · [`PNG`](artwork/wordmark-on-dark.png) | Static dark-background horizontal lockup. |
 | [`artwork/wordmark-on-light.svg`](artwork/wordmark-on-light.svg) · [`PNG`](artwork/wordmark-on-light.png) | Static light-background horizontal lockup. |
 | [`tokens/palette.json`](tokens/palette.json) | Night and day surface, ink and red. Red is the only accent. |
-| [`tokens/mark.json`](tokens/mark.json) | Mark geometry: `ink` and `sun` paths for the regular and small drawings. |
+| [`tokens/mark.json`](tokens/mark.json) | Mark geometry: `back`, `ink`, and `signal` paths in paint order, plus the fixed rear frame colour. |
 | [`tokens/wordmark.json`](tokens/wordmark.json) | The name outlined in Elster Orbit, with its size in em, for the web app. |
 
 ## Keeping consumer repos in sync
