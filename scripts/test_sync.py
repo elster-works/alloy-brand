@@ -186,8 +186,8 @@ class SyncTests(unittest.TestCase):
     def test_mark_svg_rune_compatible(self) -> None:
         mark_svg = (ROOT / "icons" / "mark.svg").read_text(encoding="utf-8")
         red = json.loads((ROOT / "tokens" / "palette.json").read_text(encoding="utf-8"))["dark"]["red"]
-        # The ink follows the text color; the sun's red is the only fixed color.
-        self.assertEqual(re.findall(r'(?:fill|stroke)="([^"]*)"', mark_svg), ["currentColor", red])
+        back = json.loads((ROOT / "tokens" / "mark.json").read_text(encoding="utf-8"))["backColor"]
+        self.assertEqual(re.findall(r'(?:fill|stroke)="([^"]*)"', mark_svg), [back, "currentColor", red])
         for forbidden in ("stop-color", "<style", "var("):
             self.assertNotIn(forbidden, mark_svg)
 

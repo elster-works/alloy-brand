@@ -2,104 +2,104 @@
   "schema": 1,
   "files": {
     "artwork/overview.svg": {
-      "bytes": 6633,
-      "sha256": "8622a6e67acb157e0d1167ed3acd0ce8c8b3d54843ab04f9159f69e420dec6f7"
+      "bytes": 8149,
+      "sha256": "e74d3359627e09285efa631050a0d422318d6887a080a623e6db27d8228f9915"
     },
     "artwork/wordmark-on-dark.png": {
-      "bytes": 31427,
-      "sha256": "92df4599d8584cc86a76d38c2f25a83870002368de441aa88393bdede67a177a"
+      "bytes": 31973,
+      "sha256": "76418fda95802887c1f402e6f25e1ef6a3427de6a08d4a928abaf1125053afec"
     },
     "artwork/wordmark-on-dark.svg": {
-      "bytes": 2149,
-      "sha256": "8419186d1dcbc3c18eb6a931d16b3b6759442def89ba1bf6cf44f03150a97eb1"
+      "bytes": 2905,
+      "sha256": "87ba3fbb61e7848a1f0ebb5844e764a0997c2a1da391aef9f400bda5b88a3c75"
     },
     "artwork/wordmark-on-light.png": {
-      "bytes": 31438,
-      "sha256": "0080a168d10dda5c979c6d03f6c98c2d8b83e447dc58eec80fa92dbbc1cf33e2"
+      "bytes": 31650,
+      "sha256": "203fcf99eeea8ab11276495eaf1a69e54d2a550c6ec6e97317d9311e137ebb86"
     },
     "artwork/wordmark-on-light.svg": {
-      "bytes": 2149,
-      "sha256": "125929fe60d2ce1d48268a3880521112cc8b8b15bdb80f731fb0081fb5877ecb"
+      "bytes": 2905,
+      "sha256": "f950112938c20d856161dc5f3bd0cfa07fd9977cf5f0a983b25bcb4dfb8d9463"
     },
     "artwork/wordmark.svg": {
-      "bytes": 2325,
-      "sha256": "38303ce62c4b0b52871282d7f340aa19c134de07e6e94772bad8909641682924"
+      "bytes": 3090,
+      "sha256": "e0e1a9abfa5d8fc2a607693edca875fa7f439a60a206c00f1219e191d13a34e9"
     },
     "icons/app-icon-128.png": {
-      "bytes": 2360,
-      "sha256": "05174a795f708a287512ab875ebf6ed77434678c60b033b289e5326e3ae154f6"
+      "bytes": 2681,
+      "sha256": "b706c6fae7a9e441b5ff318c57b30b38f2ea12834127217d83507cfcaea67e38"
     },
     "icons/app-icon-16.png": {
-      "bytes": 452,
-      "sha256": "b82054c4b07cb58ed0f1e8e04b801813baa23d3e8fdf6b007d855ec28bd0fb49"
+      "bytes": 416,
+      "sha256": "fe238b7bb466ff4dbfb7c7e94cd6f6ed8bca957dd2b92a38df597badd93e11ce"
     },
     "icons/app-icon-24.png": {
-      "bytes": 624,
-      "sha256": "ed98d0b961eae42f49f09e580e3771497a5a6e32f9601c418adf8fa1fd1b028a"
+      "bytes": 613,
+      "sha256": "e1f5172fd04403fad036a8559967d87ddad82f646cf9968c7dab503bb3435427"
     },
     "icons/app-icon-256.png": {
-      "bytes": 4209,
-      "sha256": "a358ae7f63480302bf910bccde3bc5cbbf3f74fa2bb4a67cd96a6473a86a326b"
+      "bytes": 5273,
+      "sha256": "fb504d1d6d6207234742ac2c0ad62720f31ae4718993684df98fcd37a38a61c6"
     },
     "icons/app-icon-32.png": {
-      "bytes": 758,
-      "sha256": "fa1e9ec921a7d206e020828b61fe9914d6d8117fffa28cfe6895ca8e9cdeddc0"
+      "bytes": 741,
+      "sha256": "418b427a126f508ae6044918d32f1323b9ce8e1da1201706c442a56d2d8bd98c"
     },
     "icons/app-icon-48.png": {
-      "bytes": 1022,
-      "sha256": "4060c337e50813f2e5dd7a4cc5c011b4b916a27c6a6871e7c5b5bdae3772df56"
+      "bytes": 1044,
+      "sha256": "e82ef955bff534489fff75b6aae34a3b749f29a8fbf2089241336f5ef2afcc4b"
     },
     "icons/app-icon-512.png": {
-      "bytes": 8231,
-      "sha256": "94c2e582535ce12b07903a292aa119eeeae5d9fc95129f3cf0629c7bb02635f7"
+      "bytes": 10495,
+      "sha256": "90b020d8f29f9a9a01af746587855f7ad985be108433a2061b49d3ebc67040bf"
     },
     "icons/app-icon-64.png": {
-      "bytes": 1248,
-      "sha256": "a12508e4b97ba454c14a7fd14a7c8ba69f57a5cd437ef044c355670880698936"
+      "bytes": 1383,
+      "sha256": "a2bbe62e7935e39d167ef8d5e0e0d1f48e5b7ba463a24ae8f910cfdad3ce9c9c"
     },
     "icons/app-icon.ico": {
-      "bytes": 106359,
-      "sha256": "af5897721071084e73d07414279d6a8a5c5212e763063fbd1d56940c1adde513"
+      "bytes": 107423,
+      "sha256": "2d814bab7f5fb0555fdf8fcac86ccb53303450ce8e08ba8bfedd4d0c79f6d3f1"
     },
     "icons/app-icon.svg": {
-      "bytes": 378,
-      "sha256": "3ae3f6d8f66806f50bd2592aad3fc1de35cffa8747bcb979ef84b1d21c096da4"
+      "bytes": 1134,
+      "sha256": "a621f91635bc7840bd473ddecbae19df076d2c4a5a475fcf0632db3c347c8d67"
     },
     "icons/apple-touch-icon.png": {
-      "bytes": 1917,
-      "sha256": "bffdc6dd220a7dcafd148abb3b5a21d25c5ee8fa2bdd5df57b3ad00dd1d88bc6"
+      "bytes": 2622,
+      "sha256": "62fccac471fe3a396400ab48fc089e2fa188e06c4128699cee98d38cd6e7ed23"
     },
     "icons/favicon.svg": {
-      "bytes": 367,
-      "sha256": "e0ee3b07ea8b0af17a72b77714b9dc7bca1936784ede97e09069fc2783696381"
+      "bytes": 1133,
+      "sha256": "998790e4f3726b9467de74d8579e205fa1455115af94e4433fd0c5b69da30449"
     },
     "icons/mark-on-dark.svg": {
-      "bytes": 224,
-      "sha256": "2a094a0d4dba0565d48d343aa9911056d7705ba8ee20aa9d539d19f9a1c354bb"
+      "bytes": 983,
+      "sha256": "7683194eaa97addae18165ea2a819acbd4aacd70f37adb3bc5ab76706515666f"
     },
     "icons/mark-on-light.svg": {
-      "bytes": 224,
-      "sha256": "df4fc0c612002c6d5abcc734291bb4404fc679e1f0fae701bff736fabb8cbcc4"
+      "bytes": 983,
+      "sha256": "cb4842fa3d368f70dcdcd52de1ba3a92cab19d53896746f867554991c4a7490d"
     },
     "icons/mark-small-on-dark.svg": {
-      "bytes": 214,
-      "sha256": "05b59fa8d985193995b20755a5d38854af8bc6db671718f745893658984d8ea7"
+      "bytes": 983,
+      "sha256": "7683194eaa97addae18165ea2a819acbd4aacd70f37adb3bc5ab76706515666f"
     },
     "icons/mark-small-on-light.svg": {
-      "bytes": 214,
-      "sha256": "ee5949b0af6dbbf3d1ee6465f3e1653cdaa51d953ee2330c0190ca4b9701b848"
+      "bytes": 983,
+      "sha256": "cb4842fa3d368f70dcdcd52de1ba3a92cab19d53896746f867554991c4a7490d"
     },
     "icons/mark-small.svg": {
-      "bytes": 219,
-      "sha256": "ac7c89c8ad02ae075ee78f5aecad01cdd81738ce5559a0ecb4a4e43baf4cec82"
+      "bytes": 988,
+      "sha256": "6dccef5e45746ad5bb6afc184b97258d904068aabb75cf8d8cf83b5f5ccee131"
     },
     "icons/mark.svg": {
-      "bytes": 229,
-      "sha256": "1c9ff113aa48ace743c1e1768b575c0cd8c37832fd7b5d8dcb3efbc9597802f0"
+      "bytes": 988,
+      "sha256": "6dccef5e45746ad5bb6afc184b97258d904068aabb75cf8d8cf83b5f5ccee131"
     },
     "tokens/mark.json": {
-      "bytes": 283,
-      "sha256": "9e7395324e82698937cf184b3be7d3e415bc04ba4ecfc9b3b6d67957fb1d39ac"
+      "bytes": 908,
+      "sha256": "9bbaf04d55a6e9316c70d6055ff9df431873e6d3a9aad119955bb77811d82bb8"
     },
     "tokens/palette.json": {
       "bytes": 203,

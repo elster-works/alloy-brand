@@ -203,37 +203,41 @@ def build_ico(frames: list[tuple[int, bytes]]) -> bytes:
     return header + bytes(entries) + bytes(body)
 
 
-def mark_xml(shape: dict, ink: str, sun: str, indent: str = "  ") -> str:
-    return f'{indent}<path {ink} d="{shape["ink"]}"/>\n{indent}<path {sun} d="{shape["sun"]}"/>'
+def mark_xml(mark: dict, ink: str, signal: str, indent: str = "  ") -> str:
+    return (
+        f'{indent}<path fill="{mark["backColor"]}" d="{mark["back"]}"/>\n'
+        f'{indent}<path {ink} d="{mark["ink"]}"/>\n'
+        f'{indent}<path {signal} d="{mark["signal"]}"/>'
+    )
 
 
 def fill(color: str) -> str:
     return f'fill="{color}"'
 
 
-def build_mark_svg(mark: dict, shape: str, ink: str, sun: str) -> str:
+def build_mark_svg(mark: dict, ink: str, signal: str) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{mark["viewBox"]}">\n'
-        f"{mark_xml(mark[shape], fill(ink), 'class=\"sun\" ' + fill(sun))}\n"
+        f"{mark_xml(mark, fill(ink), 'class=\"signal\" ' + fill(signal))}\n"
         f"</svg>\n"
     )
 
 
 def build_app_icon_svg(mark: dict, palette: dict, shape: str, radius: int) -> str:
-    """Night mark on a tile. The simpler small mark also fills more of it."""
-    scale, middle = (6.8, 32.5) if shape == "small" else (5.6, 33.5)
+    """Night mark on a tile. The small mark also fills more of it."""
+    scale = 7.5 if shape == "small" else 6.8
     rx_attr = f' rx="{radius}"' if radius else ""
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">\n'
         f'  <rect width="512" height="512"{rx_attr} fill="{palette["backdrop"]}"/>\n'
-        f'  <g transform="translate(256 256) scale({scale}) translate(-32 -{middle})">\n'
-        f"{mark_xml(mark[shape], fill(palette['dark']['text']), fill(palette['dark']['red']), '    ')}\n"
+        f'  <g transform="translate(256 256) scale({scale}) translate(-32 -32)">\n'
+        f"{mark_xml(mark, fill(palette['dark']['text']), fill(palette['dark']['red']), '    ')}\n"
         "  </g>\n"
         "</svg>\n"
     )
 
 
-# The lockup: a 64-unit mark, then the word on the baseline below its horizon.
+# The lockup: a 64-unit mark, then the outlined name.
 WORD_X = 78
 WORD_BASELINE = 50.5
 WORD_SCALE = 0.052
@@ -244,10 +248,10 @@ def lockup_width(wordmark: dict) -> int:
     return round(WORD_X + wordmark["widthEm"] * 1000 * WORD_SCALE + 5)
 
 
-def lockup_xml(mark: dict, wordmark: dict, ink: str, sun: str, indent: str = "  ") -> str:
+def lockup_xml(mark: dict, wordmark: dict, ink: str, signal: str, indent: str = "  ") -> str:
     left = float(wordmark["viewBox"].split()[0])
     return (
-        f"{mark_xml(mark['regular'], ink, sun, indent)}\n"
+        f"{mark_xml(mark, ink, signal, indent)}\n"
         f'{indent}<path {ink} transform="translate({WORD_X - left * WORD_SCALE:.2f} {WORD_BASELINE}) '
         f'scale({WORD_SCALE})" d="{wordmark["path"]}"/>'
     )
@@ -259,17 +263,17 @@ def build_wordmark_svg(mark: dict, wordmark: dict, palette: dict, mode: str) -> 
         style = (
             "  <style>\n"
             f'    .ink {{ fill: {palette["light"]["text"]}; }}\n'
-            f'    .sun {{ fill: {palette["light"]["red"]}; }}\n'
+            f'    .signal {{ fill: {palette["light"]["red"]}; }}\n'
             "    @media (prefers-color-scheme: dark) {\n"
             f'      .ink {{ fill: {palette["dark"]["text"]}; }}\n'
-            f'      .sun {{ fill: {palette["dark"]["red"]}; }}\n'
+            f'      .signal {{ fill: {palette["dark"]["red"]}; }}\n'
             "    }\n"
             "  </style>\n"
         )
-        ink, sun = 'class="ink"', 'class="sun"'
+        ink, signal = 'class="ink"', 'class="signal"'
     elif mode in ("dark", "light"):
         style = ""
-        ink, sun = fill(palette[mode]["text"]), fill(palette[mode]["red"])
+        ink, signal = fill(palette[mode]["text"]), fill(palette[mode]["red"])
     else:
         raise ValueError(f"Unknown wordmark mode: {mode}")
 
@@ -277,7 +281,7 @@ def build_wordmark_svg(mark: dict, wordmark: dict, palette: dict, mode: str) -> 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{LOCKUP_HEIGHT}" '
         f'viewBox="0 0 {width} {LOCKUP_HEIGHT}" role="img" aria-label="Funkbild">\n'
-        f"{style}{lockup_xml(mark, wordmark, ink, sun)}\n"
+        f"{style}{lockup_xml(mark, wordmark, ink, signal)}\n"
         "</svg>\n"
     )
 
@@ -329,13 +333,13 @@ def generate_all(root: Path, resvg_bin: str) -> dict[str, bytes]:
 
     outputs: dict[str, bytes] = {}
 
-    # Marks. The small one is drawn for 24 px and below.
-    for shape, name in (("regular", "mark"), ("small", "mark-small")):
+    # Keep the small filenames for consumers. Signal uses one drawing at all sizes.
+    for name in ("mark", "mark-small"):
         red = palette["dark"]["red"]
-        outputs[f"icons/{name}.svg"] = build_mark_svg(mark, shape, "currentColor", red).encode("utf-8")
+        outputs[f"icons/{name}.svg"] = build_mark_svg(mark, "currentColor", red).encode("utf-8")
         for mode in ("dark", "light"):
             colors = palette[mode]
-            svg = build_mark_svg(mark, shape, colors["text"], colors["red"])
+            svg = build_mark_svg(mark, colors["text"], colors["red"])
             outputs[f"icons/{name}-on-{mode}.svg"] = svg.encode("utf-8")
 
     # App icon SVG + multi-resolution PNGs. Small sizes use the favicon's mark.
